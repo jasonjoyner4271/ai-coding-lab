@@ -26,17 +26,17 @@ namespace DVP1.CE1
             int userChoice;
 
             //While loop to ensure the user enters a number
-            while (!(int.TryParse(choice, out userChoice)))
+            while (!(int.TryParse(choice, out userChoice)) || userChoice <1 || userChoice >5)
             {
                 //Enform the user what they did wrong and ask them to try again
-                Console.WriteLine("Please only choose a number. Try again.");
+                Console.WriteLine("Invalid selection. Please enter a number between 1 and 5.");
 
                 //Recapture the user input
                 choice = Console.ReadLine();
             }
 
             //Loop to figure out which choice the user has made
-            while (!(userChoice == 5))
+            while (userChoice != 5)
             {
                 switch (userChoice)
                 {
@@ -61,10 +61,10 @@ namespace DVP1.CE1
                 choice = Console.ReadLine();
 
                 //While loop to ensure the user enters a number
-                while (!(int.TryParse(choice, out userChoice)))
+                while (!(int.TryParse(choice, out userChoice)) || userChoice <1 || userChoice >5)
                 {
                     //Enform the user what they did wrong and ask them to try again
-                    Console.WriteLine("Please only choose a number. Try again.");
+                    Console.WriteLine("Invalid selection. Please enter a number between 1 and 5.");
 
                     //Recapture the user input
                     choice = Console.ReadLine();
