@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace JoynerJason_CodingExercise3
@@ -24,8 +25,9 @@ namespace JoynerJason_CodingExercise3
 
             //Call the menu method
             Menu(students, classes);
+
         }
-        public static void Menu(List<Student>students, Classes classes)
+        public static void Menu(List<Student> students, Classes classes)
         {
             //Variable to control our menu
             bool run = true;
@@ -46,8 +48,28 @@ namespace JoynerJason_CodingExercise3
                     "5. Exit\n\n"
                     );
 
-                //Capture the user input from the menu choice
-                string input = Validation.IsNull("Please make your selection: ").ToLower();
+                HashSet<string> validChoices = new HashSet<string>
+                {
+                "1", "2", "3", "4", "5",
+                "select a student",
+                "change a grade",
+                "view student gpa",
+                "view class gpa",
+                "exit"
+                };
+
+                string input = Validation.IsNull("Please make your selection: ")
+                    .Trim()
+                    .ToLowerInvariant();
+
+                while (!validChoices.Contains(input))
+                {
+                    Console.WriteLine("\nInvalid selection. Please try again.");
+
+                    input = Validation.IsNull("Please make your selection: ")
+                        .Trim()
+                        .ToLowerInvariant();
+                }
 
                 //Switch statements to perform the chosen action
                 switch (input)
@@ -61,13 +83,13 @@ namespace JoynerJason_CodingExercise3
                     case "2":
                     case "change a grade":
                         {
-                            students =students = ChangeGrade(students, classes);
+                            students = ChangeGrade(students, classes);
                         }
                         break;
                     case "3":
                     case "view student gpa":
                         {
-                            StudentGpa(students, classes);
+                            StudentGpa(students);
                         }
                         break;
                     case "4":
@@ -87,7 +109,7 @@ namespace JoynerJason_CodingExercise3
                 Utility.PauseBeforeContinuing();
             }
         }
-        public static List<Student> CreateStudents(List<Student>students)
+        public static List<Student> CreateStudents(List<Student> students)
         {
             //Fill in the variable to create our five students and their grades for the classes
             string firstName = "Mike";
@@ -155,6 +177,12 @@ namespace JoynerJason_CodingExercise3
             //Clear the screen for easy reading
             Console.Clear();
 
+            if (students.Count == 0)
+            {
+                System.Console.WriteLine("There are no students in the list to display. ");
+                return students;
+            }
+
             //Display a list of the students name
             int x = 1;
             foreach (Student item in students)
@@ -175,7 +203,7 @@ namespace JoynerJason_CodingExercise3
             }
 
             //Display the students name and their scores in the classes
-            Console.WriteLine($"\n{students[choice - 1].FirstName} has a {students[choice - 1].FirstGrade} in \"{classes.FirstCourse}\", a { students[choice - 1].SecondGrade} in \"{classes.SecondCourse}\", a {students[choice - 1].ThirdGrade} in \"{classes.ThirdCourse}\", a {students[choice - 1].ForthGrade} in \"{classes.ForthCourse}\" and a {students[choice - 1].FifthGrade} in \"{classes.FifthCourse}\".");
+            Console.WriteLine($"\n{students[choice - 1].FirstName} has a {students[choice - 1].FirstGrade} in \"{classes.FirstCourse}\", a {students[choice - 1].SecondGrade} in \"{classes.SecondCourse}\", a {students[choice - 1].ThirdGrade} in \"{classes.ThirdCourse}\", a {students[choice - 1].ForthGrade} in \"{classes.ForthCourse}\" and a {students[choice - 1].FifthGrade} in \"{classes.FifthCourse}\".");
 
             return students;
 
@@ -184,6 +212,12 @@ namespace JoynerJason_CodingExercise3
         {
             //Clear the screen for easy reading
             Console.Clear();
+
+            if (students.Count == 0)
+            {
+                System.Console.WriteLine("There are no students in the list to display. ");
+                return students;
+            }
 
             //Display a list of the students name
             int x = 1;
@@ -201,7 +235,7 @@ namespace JoynerJason_CodingExercise3
             {
                 Console.WriteLine("\nYou have made an invalid selection. Please try again.");
 
-                choice = Validation.GetInt("\nPlease select a student to view their grades for their classes: ");
+                choice = Validation.GetInt("\nPlease select a student to change their grades for their classes: ");
             }
 
             //Display the students name and their scores in the classes
@@ -209,9 +243,21 @@ namespace JoynerJason_CodingExercise3
 
             //Prompt the user for their input
             int selection = Validation.GetInt("Please select a class to change the grade of: ");
+            while (selection > 5 || selection <= 0)
+            {
+                Console.WriteLine("\nYou have made an invalid selection. Please try again.");
+
+                selection = Validation.GetInt("\nPlease select a class to change the grade of: ");
+            }
 
             //Variable to hold the new grade
             double newGrade = Validation.GetDouble("What is the new grade: ");
+
+            while (newGrade > 100 || newGrade < 0)
+            {
+                Console.WriteLine("Invalid grade. Please try again.");
+                newGrade = Validation.GetDouble("What is the new grade: ");
+            }
 
             //Switch statements to perform the chosen action
             switch (selection)
@@ -243,13 +289,20 @@ namespace JoynerJason_CodingExercise3
                     break;
             }
 
+            System.Console.WriteLine($"The new grade is {newGrade}");
             return students;
 
         }
-        public static void StudentGpa(List<Student> students, Classes classes)
+        public static void StudentGpa(List<Student> students)
         {
             //Clear the console for easy reading
             Console.Clear();
+
+            if (students.Count == 0)
+            {
+                System.Console.WriteLine("There are no students in the list to display. ");
+                return;
+            }
 
             //Variables for our gpa
             double gpa = 0;
@@ -270,13 +323,13 @@ namespace JoynerJason_CodingExercise3
             //Validate the user input
             while (choice > students.Count || choice <= 0)
             {
-                Console.WriteLine("You have made an invalid seleciont. Please try again.");
+                Console.WriteLine("You have made an invalid selection. Please try again.");
 
                 choice = Validation.GetInt("Please select a student to view their grades for their classes: ");
             }
 
             //Get the GPA from our scores
-            total = students[choice-1].FirstGrade + students[choice-1].SecondGrade + students[choice-1].ThirdGrade + students[choice-1].ForthGrade + students[choice-1].FifthGrade;
+            total = students[choice - 1].FirstGrade + students[choice - 1].SecondGrade + students[choice - 1].ThirdGrade + students[choice - 1].ForthGrade + students[choice - 1].FifthGrade;
 
             //Perform the calculation to get our GPA
             gpa = total / 5;
@@ -311,6 +364,12 @@ namespace JoynerJason_CodingExercise3
         {
             //Clear the console for easy reading
             Console.Clear();
+
+            if (students.Count == 0)
+            {
+                System.Console.WriteLine("There are no students in the list. A class GPA can not be provided.");
+                return;
+            }
 
             //Variables for our GPA
             double finalTotal = 0;
