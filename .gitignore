@@ -3,3 +3,9 @@
 **/.vs/
 **/.idea/
 .DS_Store
+
+# VS Code local settings
+.vscode/
+
+# Backup files
+*.bak
