@@ -43,7 +43,14 @@ namespace JoynerJason_CodingExercise4
                     );
 
                 //Capture the user input
-                string input = Console.ReadLine().ToLower();
+                string? input = Console.ReadLine();
+
+                if (input == null)
+                {
+                    return;
+                }
+
+                input = input.Trim().ToLower();
 
                 //Switch statements to perform the user actions chosen
                 switch (input)
@@ -94,6 +101,13 @@ namespace JoynerJason_CodingExercise4
                     case "exit":
                         {
                             run = false;
+                        }
+                        break;
+
+                    default:
+                        {
+                            Console.WriteLine("Invalid selection. Please try again.");
+                            Utility.PauseBeforeContinuing();
                         }
                         break;
                 }
@@ -177,7 +191,7 @@ namespace JoynerJason_CodingExercise4
             Console.Clear();
 
             //Display the menu
-            Console.WriteLine($"{ facts["Red"].Fact1}\n\n{ facts["Red"].Fact2}\n\n{ facts["Red"].Fact3}\n");
+            Console.WriteLine($"{facts["Red"].Fact1}\n\n{facts["Red"].Fact2}\n\n{facts["Red"].Fact3}\n");
 
             //Pause the program and wait for user response
             Utility.PauseBeforeContinuing();
@@ -188,7 +202,7 @@ namespace JoynerJason_CodingExercise4
             Console.Clear();
 
             //Display the menu
-            Console.WriteLine($"{ facts["Orange"].Fact1}\n\n{ facts["Orange"].Fact2}\n\n{ facts["Orange"].Fact3}\n");
+            Console.WriteLine($"{facts["Orange"].Fact1}\n\n{facts["Orange"].Fact2}\n\n{facts["Orange"].Fact3}\n");
 
             //Pause the program and wait for user response
             Utility.PauseBeforeContinuing();
@@ -199,7 +213,7 @@ namespace JoynerJason_CodingExercise4
             Console.Clear();
 
             //Display the menu
-            Console.WriteLine($"{ facts["Yellow"].Fact1}\n\n{ facts["Yellow"].Fact2}\n\n{ facts["Yellow"].Fact3}\n");
+            Console.WriteLine($"{facts["Yellow"].Fact1}\n\n{facts["Yellow"].Fact2}\n\n{facts["Yellow"].Fact3}\n");
 
             //Pause the program and wait for user response
             Utility.PauseBeforeContinuing();
@@ -210,7 +224,7 @@ namespace JoynerJason_CodingExercise4
             Console.Clear();
 
             //Display the menu
-            Console.WriteLine($"{ facts["Green"].Fact1}\n\n{ facts["Green"].Fact2}\n\n{ facts["Green"].Fact3}\n");
+            Console.WriteLine($"{facts["Green"].Fact1}\n\n{facts["Green"].Fact2}\n\n{facts["Green"].Fact3}\n");
 
             //Pause the program and wait for user response
             Utility.PauseBeforeContinuing();
@@ -221,7 +235,7 @@ namespace JoynerJason_CodingExercise4
             Console.Clear();
 
             //Display the menu
-            Console.WriteLine($"{ facts["Blue"].Fact1}\n\n{ facts["Blue"].Fact2}\n\n{ facts["Blue"].Fact3}\n");
+            Console.WriteLine($"{facts["Blue"].Fact1}\n\n{facts["Blue"].Fact2}\n\n{facts["Blue"].Fact3}\n");
 
             //Pause the program and wait for user response
             Utility.PauseBeforeContinuing();
@@ -232,7 +246,7 @@ namespace JoynerJason_CodingExercise4
             Console.Clear();
 
             //Display the menu
-            Console.WriteLine($"{ facts["Indigo"].Fact1}\n\n{ facts["Indigo"].Fact2}\n\n{ facts["Indigo"].Fact3}\n");
+            Console.WriteLine($"{facts["Indigo"].Fact1}\n\n{facts["Indigo"].Fact2}\n\n{facts["Indigo"].Fact3}\n");
 
             //Pause the program and wait for user response
             Utility.PauseBeforeContinuing();
@@ -243,7 +257,7 @@ namespace JoynerJason_CodingExercise4
             Console.Clear();
 
             //Display the menu
-            Console.WriteLine($"{ facts["Violet"].Fact1}\n\n{ facts["Violet"].Fact2}\n\n{ facts["Violet"].Fact3}\n");
+            Console.WriteLine($"{facts["Violet"].Fact1}\n\n{facts["Violet"].Fact2}\n\n{facts["Violet"].Fact3}\n");
 
             //Pause the program and wait for user response
             Utility.PauseBeforeContinuing();

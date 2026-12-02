@@ -12,7 +12,7 @@ namespace JoynerJason_CodingExercise4
         public static int GetInt(string message = "Enter an Integer: ")
         {
             int validationInt;
-            string input = null;
+            string? input = null;
 
             do
             {
@@ -27,7 +27,7 @@ namespace JoynerJason_CodingExercise4
         public static int GetInt(int min, int max, string message = "Enter an integer: ")
         {
             int validationInt;
-            string input = null;
+            string? input = null;
 
             do
             {
@@ -42,15 +42,21 @@ namespace JoynerJason_CodingExercise4
         public static bool GetBool(string message = "Enter yes or no: ")
         {
             bool answer = false;
-            string input = null;
+            string? input = null;
 
             bool needValidResponse = true;
 
             while (needValidResponse)
             {
                 Console.Write(message);
-                input = Console.ReadLine().ToLower();
+                input = Console.ReadLine();
 
+                if (input == null)
+                {
+                    return false;
+                }
+
+                input = input.Trim().ToLowerInvariant();
                 switch (input)
                 {
                     case "yes":
@@ -79,7 +85,7 @@ namespace JoynerJason_CodingExercise4
         public static double GetDouble(string message = "Enter an number: ")
         {
             double validationDouble;
-            string input = null;
+            string? input = null;
 
             do
             {
@@ -94,7 +100,7 @@ namespace JoynerJason_CodingExercise4
         public static double GetDouble(double min, double max, string message = "Enter an number: ")
         {
             double validationDouble;
-            string input = null;
+            string? input = null;
 
             do
             {
@@ -109,8 +115,8 @@ namespace JoynerJason_CodingExercise4
         //Checks to make sure user input is not left blank
         public static string IsNull(string message = "Please do not leave this blank: ")
         {
-            
-            string input;
+
+            string? input;
 
             do
             {
@@ -124,7 +130,7 @@ namespace JoynerJason_CodingExercise4
         public static float GetFloat(string message = "Enter an Number: ")
         {
             float validationFloat;
-            string input = null;
+            string? input = null;
 
             do
             {
@@ -139,7 +145,7 @@ namespace JoynerJason_CodingExercise4
         public static decimal GetDecimal(string message = "Enter an number: ")
         {
             decimal validationDecimal;
-            string input = null;
+            string? input = null;
 
             do
             {
